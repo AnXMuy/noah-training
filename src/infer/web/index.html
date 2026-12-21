@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全双工文本推理</title>
+<link rel="stylesheet" href="/style.css?v=20261218-identities">
+<main>
+<header><h1>全双工文本推理</h1><output id="status" aria-live="polite">就绪</output></header>
+<section class="controls"><button id="run">开始推理</button><button id="reset">重置对话</button><span id="queue">待输入 0 片</span></section>
+<details class="identities" open><summary>对话身份</summary>
+<p>默认使用用户与 AI 助理。可自定义双方身份，开始后需先重置对话再修改。</p>
+<label for="listen-prompt">输入方身份</label><textarea id="listen-prompt" rows="3" disabled></textarea>
+<label for="talk-prompt">输出方身份</label><textarea id="talk-prompt" rows="3" disabled></textarea>
+</details>
+<form><label for="message">对模型说</label><div class="composer"><input id="message" maxlength="512" autocomplete="off" placeholder="可在模型发言期间插话"><button>加入输入</button></div></form>
+<section class="timeline-section" aria-label="逐片对话时间轴">
+<div class="timeline-heading"><h2>对话时间轴</h2></div>
+<div class="timeline-layout">
+<div class="lane-labels" aria-hidden="true"><span>人的输入</span><span>AI 输出</span></div>
+<div id="timeline" class="timeline" tabindex="0" aria-label="对话时间轴"><div id="timeline-content" class="timeline-content" role="log" aria-live="polite" aria-relevant="additions text"></div></div>
+</div>
+<details id="slice-details"><summary>最近一片</summary><output id="slice-info"></output><code id="slice-tokens"></code></details>
+</section>
+</main><script src="/app.js?v=20261218-identities"></script>
+</html>

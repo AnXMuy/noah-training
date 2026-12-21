@@ -1,0 +1,29 @@
+# Local data, model weights, and training outputs
+/data/
+/checkpoints/
+/runs/
+
+# Local environments, caches, and temporary files
+.cache/
+.venv*/
+**/__pycache__/
+*.py[cod]
+*.log
+/script_tmp/
+*.tmp
+*.temp
+*.swp
+
+# Common generated model and training artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+
+# Dataset examples and local data transfer notes
+/src/dataloader/sample.jsonl
+/transfer.md
+/docs/*data-statistics*.md

@@ -1,0 +1,38 @@
+# Interactive LLM on Python 3.12 and Linux.
+# Install from the project root with python -m pip install -r requirements.txt.
+# Hopper Triton override: install requirements-triton.txt afterward with --no-deps.
+# The tested PyTorch build uses CUDA 13.0. Install a compatible NVIDIA driver on the host.
+
+# Qwen4 model, tokenizer, and checkpoint loading
+torch==2.14.0
+transformers==5.26.0
+huggingface-hub==2.5.0
+tokenizers==0.23.3
+safetensors==0.8.0
+tiktoken==0.14.0
+
+# ASR transcription JSONL and PyTorch batching
+orjson==3.13.0
+numpy==2.3.5
+tqdm==4.70.1
+
+# Images passed through the native Qwen4 processor
+torchvision==0.29.0
+Pillow==13.0.0
+
+# Training and LoRA
+accelerate==1.13.0
+peft==0.22.0
+
+# ASR runs upstream. This project consumes its text output.
+# For the reference PyTorch inference path, pass use_kernels=False to from_pretrained.
+
+# Local interactive inference
+fastapi==0.136.3
+uvicorn==0.54.0
+websockets==15.0.1
+
+# Native two-GPU training acceleration (CUDA extensions need the installed torch).
+flash-linear-attention==0.6.1
+fla-core==0.6.1
+causal-conv1d==1.7.0

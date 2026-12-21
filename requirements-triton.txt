@@ -1,0 +1,3 @@
+# Install after requirements.txt with --no-deps.
+# Torch 2.14.0 declares triton~=3.8.0; this Hopper override is tested locally.
+triton==3.9.0
